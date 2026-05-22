@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Blender source (large binary)
+*.blend1
+
+# Dev screenshots
+screenshot*.png
+screenshots/
+
+# MCP config (local)
+.mcp.json
