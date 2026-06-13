@@ -1,59 +1,50 @@
 # 3D Keyboard Customizer
 
-在线 3D 机械键盘定制器，支持实时预览外壳颜色、键帽主题、轴体类型和 RGB 灯效。
+基于 Next.js App Router、React、TypeScript 和 Three.js 的 3D 机械键盘定制器。页面保留原型截图中的核心定制区域：顶部导航、3D 预览、配置面板、页脚、Toast、本地保存与分享链接。
 
 ## 功能
 
-- **3D 实时预览** — 基于 Three.js 的 WebGL 渲染，支持旋转、缩放
-- **外壳颜色** — 深空黑、银灰、月岩白、深蓝、森林绿、樱花粉
-- **键帽主题** — 经典黑白、霓虹渐变、复古灰白、粉白渐变、纯白极简、黑绿对比
-- **轴体选择** — 青轴、红轴、茶轴
-- **RGB 灯效** — 常亮、呼吸、波浪模式
-- **预设方案库** — 精选配色方案一键应用
-- **分享导出** — 生成分享链接
+- React 组件化实现，页面由 Next.js SSR 输出，WebGL 预览在客户端组件中运行。
+- 内置可复用 UI 组件库，位于 `src/components/ui/`。
+- 使用 `public/glbs/pc_keyboard.glb` 作为默认 3D 模型。
+- 支持外壳颜色、键帽主题、轴体类型、灯效模式、RGB 亮度和速度切换。
+- 方案库提供 6 套预设方案，支持搜索、收藏和一键应用。
+- 我的方案支持把当前配置保存为本地草稿，并可恢复或删除。
+- 帮助中心包含模型操作、保存方式、分享链接和部署说明。
+- 配置自动保存到 `localStorage`。
+- 分享链接包含 `case`、`theme`、`switch`、`light` 查询参数，打开后可恢复配置。
 
-## 技术栈
-
-- [Three.js](https://threejs.org/) — 3D 渲染
-- [Vite](https://vitejs.dev/) — 构建工具
-- TypeScript — 类型安全
-
-## 快速开始
+## 本地开发
 
 ```bash
 npm install
 npm run dev
 ```
 
-浏览器访问 `http://localhost:3000`。
+默认开发地址为 `http://localhost:3000`。
 
-## 构建
+## 构建与运行
 
 ```bash
 npm run build
-npm run preview
+npm run start
 ```
 
-## 项目结构
+## 部署到 Vercel
 
-```
-src/
-├── main.ts              # 入口：状态管理、事件处理、渲染循环
-├── types.ts             # 类型定义
-├── scene/
-│   ├── keyboard.ts      # GLB 模型加载、部件分类、颜色更新
-│   ├── lights.ts        # 场景灯光配置
-│   └── materials.ts     # 材质工厂
-├── ui/
-│   ├── screens.ts       # 12 个屏幕的渲染函数
-│   └── components.ts    # 通用 UI 组件
-└── styles/
-    └── main.css         # 全局样式
-public/
-└── models/
-    └── keyboard.glb     # 96 键 3D 键盘模型
+项目使用标准 Next.js 结构，可直接在 Vercel 导入仓库部署。也可以使用 CLI：
+
+```bash
+vercel deploy
 ```
 
-## License
+## 目录说明
 
-MIT
+- `src/app/`：Next.js App Router 页面和全局样式。
+- `src/components/KeyboardCustomizer.tsx`：定制器业务界面。
+- `src/components/KeyboardViewer.tsx`：Three.js 预览容器。
+- `src/components/ui/`：项目内部 UI 组件库。
+- `src/lib/config.ts`：配置类型、选项、持久化和分享参数工具。
+- `src/lib/keyboard-scene.ts`：Three.js 场景、GLB 加载和材质同步。
+- `glbs/`：用户提供的源模型文件。
+- `public/glbs/`：Next.js 静态服务使用的模型文件。
